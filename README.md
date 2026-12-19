@@ -97,7 +97,7 @@ libs/README.md                               本地可选 MI jar 说明（libs/*
 - **仅构建与静态核验**：已通过 `mc_gradle build` 成功编译并检查 jar 条目/TOML 展开/哈希/字节码引用/资源一致性；按任务要求**未启动游戏**。因此方块放置、GUI 观感与交互、真实配方匹配/合成、工具耐久、网络载荷往返、与 MI 2.5.12/2.5.14 的运行时联动、与剔除了 hammer 的新版 `me_parallel_compat` 同装等，均属于**实机待验**，不声称为已通过。
 - 0.1.0 保留旧实现的既有行为细节（含未使用的 `SLOT_*` 常量、休眠的配方填入载荷）；未新增 EMI/JEI 处理器、自有配方类型、配置界面、指令或任何未要求功能。
 - 旧存档不迁移（见上）。
-- 本仓库未执行 `git init`/提交；`.gitignore` 已排除 `.gradle/`、`build/`、`run/`、`libs/*.jar`、IDE 与日志文件，确保将来纳入版本控制的是源码、wrapper 与文档。
+- 仓库已初始化（默认分支 `main`）并提交源码；`.gitignore` 排除 `.gradle/`、`build/`、`run/`、`backup/`、`libs/*.jar`、IDE 与日志文件，版本控制只包含源码、Gradle wrapper、构建脚本与文档（本地 `libs/mi.jar` 不入库）。
 
 ## 变更记录
 
