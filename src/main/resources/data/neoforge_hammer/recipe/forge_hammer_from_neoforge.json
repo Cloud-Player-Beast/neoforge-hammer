@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "modern_industrialization"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "neoforge_hammer:neoforge_hammer"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "modern_industrialization:forge_hammer"
+  }
+}

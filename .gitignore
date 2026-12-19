@@ -1,0 +1,38 @@
+# Gradle / build outputs
+.gradle/
+build/
+out/
+classes/
+*.class
+
+# Run / logs / crash data
+run/
+runs/
+logs/
+*.log
+crash-reports/
+hs_err_pid*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+*.launch
+
+# Local optional third-party jars (never commit MI or other mod jars)
+libs/*.jar
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local build extras
+*.tmp
+*.bak

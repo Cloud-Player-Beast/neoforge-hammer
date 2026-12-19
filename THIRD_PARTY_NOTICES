@@ -1,0 +1,110 @@
+THIRD PARTY NOTICES - NeoForge Hammer 0.1.0
+============================================================
+
+This project is an unofficial, independent port/adaptation for Minecraft 1.21.1
+(NeoForge) of the "NeoForge Hammer" from StaTech Companion Mod 1.0.7 (the
+companion mod for the StaTech Industry 2 modpack). The original author has not
+reviewed or endorsed this port.
+
+------------------------------------------------------------
+1. StaTech Companion Mod (stcm) 1.0.7 - original hammer implementation
+------------------------------------------------------------
+Source of the ported code: the NeoForge Hammer implementation in StaTech
+Companion Mod 1.0.7 (block/item/block entity/menu/screen/network payload/
+assets/data), as carried in the me-parallel-compat project and backed up for
+this extraction.
+
+Evidence inspected locally (stcm-1.0.7.jar and its decompiled reference tree):
+  * META-INF/neoforge.mods.toml:
+      modId = "stcm", version = "1.0.7", displayName = "StaTech Companion Mod",
+      authors = "staitc", license = "MIT",
+      displayURL = "https://github.com/TheStaticVoid/StaTech-Companion-Mod"
+  * The locally inspected jar/reference tree contains no LICENSE/COPYING text
+    file, and the metadata states no copyright year or copyright-holder line.
+
+Accordingly, the original work is used under the MIT license declared by its
+own metadata. Copyright is attributed to the original author as identified in
+the metadata: TheStaticVoid (credited there as "staitc"). No copyright year is
+asserted here because none could be verified from the inspected distribution.
+
+The MIT License terms reproduced for the upstream work:
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+Port and adaptation for Minecraft 1.21.1 / NeoForge: Cloud-Player-Beast.
+
+------------------------------------------------------------
+2. Modern Industrialization (MI) - upstream inspiration and bundled GUI sheet
+------------------------------------------------------------
+Modern Industrialization's Forge Hammer implementation is the origin of much
+of the hammer logic (the original mod and this port both build on it).
+Modern Industrialization declares the MIT license. Its LICENSE file, extracted
+verbatim from Modern-Industrialization-2.5.14.jar (same text in the 2.5.12
+reference jar), reads:
+
+  MIT License
+
+  Copyright (c) 2020 Azercoco & Technici4n
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+Bundled asset derived from Modern Industrialization (MIT):
+  * assets/neoforge_hammer/textures/gui/hammer.png in this mod is a byte-for-byte
+    copy of Modern Industrialization 2.5.14's
+    assets/modern_industrialization/textures/gui/container/forge_hammer.png
+    (12556 bytes, SHA-256 6c9e8ec8b26e31bee8972ae5a0ece320a610cd651f5db75a080c116c59f0a7a).
+    It is used as the hammer GUI sheet (176x166 panel plus the recipe-slot
+    strips at y=166/184/202). The file has not been redrawn.
+
+Optional runtime integration: when Modern Industrialization is installed, this
+mod reads its forge_hammer recipes and its forge-tool item tag at runtime via
+an optional adapter (com.compat.neoforgehammer.compat.mi.MiHammerRecipeSource).
+No Modern Industrialization classes are packaged in this mod's jar and MI is
+not a required dependency. MI remains the property of its respective authors.
+
+------------------------------------------------------------
+3. Other components
+------------------------------------------------------------
+* The block/item textures and block model under assets/neoforge_hammer were
+  carried over unchanged from the original hammer (StaTech Companion Mod 1.0.7
+  as carried in me-parallel-compat).
+* Gradle wrapper: Copyright the Gradle authors, licensed under the Apache
+  License 2.0 (see the wrapper distribution).
+* Minecraft is a trademark of Mojang Synergies AB / Microsoft. NeoForge is
+  Copyright (c) NeoForged and contributors (LGPL-2.1-only). None of their code
+  is bundled in this jar.
+* This project is not affiliated with or endorsed by Mojang, Microsoft,
+  NeoForged, AztechMC / Modern Industrialization, TheStaticVoid / StaTech
+  Companion Mod, or the StaTech Industry 2 modpack team.

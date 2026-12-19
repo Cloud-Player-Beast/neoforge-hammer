@@ -1,0 +1,125 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.144'
+    id 'idea'
+}
+
+// ---------------------------------------------------------------------------
+// Optional Modern Industrialization (MI) adapter.
+// The core mod only needs Minecraft + NeoForge. The single optional adapter
+// class (com.compat.neoforgehammer.compat.mi.MiHammerRecipeSource) is compiled
+// only when a local MI jar is supplied:
+//   - place MI at libs/mi.jar (git-ignored; never commit third-party jars), or
+//   - pass -PmiJar=<path-to-MI.jar>, or
+//   - pass -PwithoutMi=true to build a core-only jar without the adapter.
+// Without the MI jar the jar still builds; at runtime MI is detected through
+// ModList and the recipe source falls back to an empty implementation.
+// ---------------------------------------------------------------------------
+def withoutMi = providers.gradleProperty('withoutMi').map { it.toBoolean() }.getOrElse(false)
+def miJar = file(providers.gradleProperty('miJar').getOrElse('libs/mi.jar'))
+def includeMiAdapter = !withoutMi && miJar.isFile()
+
+// The NeoForged maven host may be unreachable on some networks; the official
+// ForgeCDN mirror is used for maven.neoforged.net (same coordinates/artifacts).
+repositories {
+    maven {
+        name = 'NeoForged CDN (mirror)'
+        url = 'https://neoforged.forgecdn.net/releases'
+    }
+    mavenCentral()
+}
+repositories.configureEach { repo ->
+    if (repo instanceof MavenArtifactRepository) {
+        def old = repo.url.toString()
+        if (old.contains('maven.neoforged.net')) {
+            repo.url = old.replace('maven.neoforged.net', 'neoforged.forgecdn.net')
+        }
+    }
+}
+
+dependencies {
+    // [mc:dependencies]
+    if (includeMiAdapter) {
+        compileOnly files(miJar)
+    }
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    main {
+        java {
+            if (!includeMiAdapter) {
+                exclude 'com/compat/neoforgehammer/compat/mi/**'
+            }
+        }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        data {
+            data()
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// runData 输出挂进资源源集，随 jar 打包（勿手动改 generated 文件）。
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+// 只在 neoforge.mods.toml 上做占位符展开，其它资源文件原样复制。
+// 注意：expand 底层是 Groovy 模板引擎，会把它看到的任何“美元号+花括号”片段
+// 当作表达式求值——资源文件里出现非占位符的该类写法会让构建以模板解析失败报错。
+processResources {
+    inputs.properties(
+            'mod_id'                 : mod_id,
+            'mod_name'               : mod_name,
+            'mod_version'            : mod_version,
+            'mod_authors'            : mod_authors,
+            'mod_license'            : mod_license,
+            'mod_description'        : mod_description,
+            'minecraft_version_range': minecraft_version_range,
+            'neo_version_range'      : neo_version_range
+    )
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand project.properties
+    }
+    // Ship the license and third-party notices at the root of the mod jar as well.
+    from('LICENSE')
+    from('THIRD_PARTY_NOTICES')
+}
+
+jar {
+    manifest {
+        attributes([
+                "Specification-Title"     : mod_id,
+                "Specification-Vendor"    : mod_authors,
+                "Specification-Version"   : "1",
+                "Implementation-Title"    : project.name,
+                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Vendor"   : mod_authors,
+                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
