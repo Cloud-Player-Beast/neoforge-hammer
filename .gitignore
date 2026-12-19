@@ -25,7 +25,7 @@ hs_err_pid*.log
 bin/
 *.launch
 
-# Local optional third-party jars (never commit MI or other mod jars)
+# Local third-party jars (compile input; never commit MI or other mod jars)
 libs/*.jar
 
 # OS noise

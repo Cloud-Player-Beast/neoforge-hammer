@@ -26,12 +26,12 @@ versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
 
-# Optional runtime integration: when Modern Industrialization is installed the
-# hammer reads its forge_hammer recipes through compat/mi; when absent the mod
-# still loads and the hammer GUI simply shows no recipes.
+# Hard prerequisite: Modern Industrialization (2.5+) is required at runtime.
+# The hammer reads its forge_hammer recipes directly through compat/mi and the
+# mod must not load without MI.
 [[dependencies.${mod_id}]]
 modId="modern_industrialization"
-type="optional"
+type="required"
 versionRange="[2.5.0,)"
 ordering="AFTER"
 side="BOTH"

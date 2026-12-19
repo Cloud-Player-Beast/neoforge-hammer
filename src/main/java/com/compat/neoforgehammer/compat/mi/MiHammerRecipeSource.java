@@ -13,16 +13,18 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 
 /**
- * Optional Modern Industrialization adapter — the ONLY class in this mod that imports aztech.*.
- * Loaded reflectively by {@link com.compat.neoforgehammer.hammer.HammerRecipeSources} only when
- * MI is present. Maps MI's {@code forge_hammer} recipes onto the engine-independent DTO.
+ * Required Modern Industrialization (2.5+) adapter — the ONLY class in this mod that imports
+ * aztech.*. It is wired directly by
+ * {@link com.compat.neoforgehammer.hammer.HammerRecipeSources} because MI is a hard prerequisite
+ * declared in {@code neoforge.mods.toml}. Maps MI's {@code forge_hammer} recipes onto the
+ * engine-independent DTO.
  */
 public final class MiHammerRecipeSource implements HammerRecipeSource {
 
     private MiHammerRecipeSource() {
     }
 
-    /** Entry point invoked reflectively; only reached after the ModList guard. */
+    /** Entry point called directly by {@link com.compat.neoforgehammer.hammer.HammerRecipeSources}. */
     public static HammerRecipeSource create() {
         return new MiHammerRecipeSource();
     }

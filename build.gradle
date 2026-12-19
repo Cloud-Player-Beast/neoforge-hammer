@@ -6,19 +6,20 @@ plugins {
 }
 
 // ---------------------------------------------------------------------------
-// Optional Modern Industrialization (MI) adapter.
-// The core mod only needs Minecraft + NeoForge. The single optional adapter
-// class (com.compat.neoforgehammer.compat.mi.MiHammerRecipeSource) is compiled
-// only when a local MI jar is supplied:
+// Required Modern Industrialization (MI) dependency.
+// Modern Industrialization 2.5+ is a hard prerequisite: the hammer reads its
+// forge_hammer recipes directly through
+// com.compat.neoforgehammer.compat.mi.MiHammerRecipeSource, which is compiled
+// unconditionally against a MI jar supplied for local builds only:
 //   - place MI at libs/mi.jar (git-ignored; never commit third-party jars), or
-//   - pass -PmiJar=<path-to-MI.jar>, or
-//   - pass -PwithoutMi=true to build a core-only jar without the adapter.
-// Without the MI jar the jar still builds; at runtime MI is detected through
-// ModList and the recipe source falls back to an empty implementation.
+//   - pass -PmiJar=<path-to-MI.jar>.
+// There is no MI-less build and no runtime fallback. The jar is compileOnly:
+// MI is not put on the runtime classpath and none of its classes are packaged.
 // ---------------------------------------------------------------------------
-def withoutMi = providers.gradleProperty('withoutMi').map { it.toBoolean() }.getOrElse(false)
 def miJar = file(providers.gradleProperty('miJar').getOrElse('libs/mi.jar'))
-def includeMiAdapter = !withoutMi && miJar.isFile()
+if (!miJar.isFile()) {
+    throw new GradleException("Modern Industrialization is a hard prerequisite. Provide a Modern Industrialization 2.5.x jar at libs/mi.jar (git-ignored; do not commit third-party jars) or pass -PmiJar=<path-to-MI.jar>. Missing: ${miJar}")
+}
 
 // The NeoForged maven host may be unreachable on some networks; the official
 // ForgeCDN mirror is used for maven.neoforged.net (same coordinates/artifacts).
@@ -40,9 +41,8 @@ repositories.configureEach { repo ->
 
 dependencies {
     // [mc:dependencies]
-    if (includeMiAdapter) {
-        compileOnly files(miJar)
-    }
+    // Unconditional: MI 2.5.x headers are required to compile the mod.
+    compileOnly files(miJar)
 }
 
 version = mod_version
@@ -53,16 +53,6 @@ base {
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-
-sourceSets {
-    main {
-        java {
-            if (!includeMiAdapter) {
-                exclude 'com/compat/neoforgehammer/compat/mi/**'
-            }
-        }
-    }
-}
 
 neoForge {
     version = project.neo_version
